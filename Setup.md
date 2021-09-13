@@ -1,14 +1,49 @@
 Several steps have to be followed to setup this server project properly.
 
-## Setup AltWFC
-### Prerequisites
-Download and install Python 2.7, AltWFC and its requirements (twisted):
- - https://github.com/polaris-/dwc_network_server_emulator
- - Twisted might be installed via PIP as follows: `pip2.7 install twisted`
+## Prerequisites
 
-### Configuration
+### Python 2.7
+Download and install the latest version of Python 2.7:
+ - **Windows:** I'd recommend the [x86 MSI installer](https://www.python.org/downloads/release/python-2718/) even for 64-bit machines
+ - **Linux:** On a Debian's terminal run: `sudo apt install python2.7`
+
+### Twisted for Python 2.7
+On Windows run on a terminal (cmd.exe or powershell.exe):
+ - `C:\Python27\python.exe -m pip install twisted`
+ - **OR** `C:\Python27\Scripts\pip.exe install twisted`
+
+![image](https://user-images.githubusercontent.com/7890055/133155849-529a2996-edc4-4c13-82e2-676a622ab747.png)
+
+The command is similar on Linux systems:
+ - `python2.7 -m pip install twisted`
+ - `pip2.7 install twisted`
+
+## Setup AltWFC
+
+### Download AltWFC
+ - https://github.com/polaris-/dwc_network_server_emulator
+ - Click on Code > Download ZIP
+
+### Configure the server
 Since we don't need all servers, we don't need to install Apache and can just use the alternative config file:
  - In AltWFC's `altwfc.cfg`, set `AlternativeConfig` to `ON`
+
+### Start the server
+On Linux you can start the server with this command:
+ - `python2.7 master_server.py`
+
+On Windows, if you have only *one* version of python can double click on `master_server.py` to start it.
+Otherwise, you will have to run it from a terminal:
+ - `SHIFT + Right-click > Open a terminal here`
+
+![image](https://user-images.githubusercontent.com/7890055/133158101-62dade27-3dce-474a-a3fe-52a13726d221.png)
+
+ - Then, run `C:\Python27\python.exe master_server.py`
+
+![image](https://user-images.githubusercontent.com/7890055/133158506-25d386fb-4b3b-49fc-85fb-c0d617c2e256.png)
+
+If there aren't any SSL/socket error, the server is running correctly like the screenshot above.
+
 
 ## Nintendo server patching (SSL stripping)
 The game has to be patched to use Nintendo server alternatives. [Wiimmfi Patcher](https://wiimmfi.de/patcher/) can be used (even if you plan to use AltWFC servers). I'd recommend to use `Wiimmfi ISO Patcher` if you plan to play on Dolphin emulator.
