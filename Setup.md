@@ -46,13 +46,19 @@ If there aren't any SSL/socket error, the server is running correctly like the s
 
 
 ## Nintendo server patching (SSL stripping)
-The game has to be patched to use Nintendo server alternatives. [Wiimmfi Patcher](https://wiimmfi.de/patcher/) can be used (even if you plan to use AltWFC servers). I'd recommend to use `Wiimmfi ISO Patcher` if you plan to play on Dolphin emulator.
+The game has to be patched to use Nintendo server alternatives.
+
+### Wiimmfi Patcher
+These methods can be used even if you plan to use AltWFC servers:
+ - https://wiimmfi.de/patcher
+
+I'd recommend to use `Wiimmfi ISO Patcher`.
 
 ## Capcom server patching (SSL pinning bypass)
 ### MHTriCertPatcher.py
 To bypass the SSL pinning mechanism, you will have to:
 1. Use a tool like `WiiScrubber`/`WIT` to extract the game's `main.dol` file.
-2. Use OpenSSL to create your Root CA and server certificates (see [MHTrIDA/server](https://github.com/sepalani/MHTrIDA/tree/master/server/cert)).
+2. Use OpenSSL to create your Root CA and server certificates _(the default certificates can be used)_.
 3. Use [cert/MHTriCertPatcher.py](https://github.com/sepalani/MH3SP/tree/master/cert) to patch the game with your Root CA certificate.
 4. Re-inject the patched `main.dol` into the game.
 
@@ -63,8 +69,10 @@ This method isn't recommended as it disables security features, **use it at your
  - In `Dolphin menu > View`, enable `Network`
  - In the `Network tab` under the `Security options` group, disable `Verify certificates`
 
-## Redirect the game's network traffic
-To redirect the traffic you might want to setup a DNS server or modify your hosts file _(Dolphin users only)_.
+## Redirect the network traffic
+
+### For Dolphin emulator
+If you plan to play on Dolphin, you can use your `hosts` file to redirect the network traffic.
 
 `hosts` file location:
  - **Windows:** `%SystemRoot%\system32\drivers\etc\hosts`
@@ -110,6 +118,24 @@ Example of `hosts` file:
 127.0.0.1 mmh-t1-opn04.mmh-service.capcom.co.jp
 ```
 
+### For a real Wii
+You need to hosts a DNS server and redirect the network traffic to your local machine.
+
+
 ## Setup MH3SP
-You should be all set as it can run under Python2.7 (like AltWFC) and Python3:
- - Finally, run the `master_server.py` file from AltWFC and MH3SP.
+You should be all set as it can run under Python2.7 (like AltWFC) and Python3.
+
+### Download MH3SP
+ - https://github.com/sepalani/MH3SP
+ - Click on Code > Download ZIP
+
+### Configure the server
+If you want to enable the sandstorm or the Japanese version support:
+ - Follow this guide: https://github.com/sepalani/MH3SP/wiki/Configuration
+
+### Start the server
+You should be able to start the server by double-clicking on the `master_server.py` file.
+
+If not, as usual run:
+ - **On Windows:** `C:\Python27\python.exe master_server.py`
+ - **On Linux:** `python2.7 master_server.py`
