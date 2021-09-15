@@ -1,0 +1,153 @@
+This page provides tips regarding common issues you might encounter while
+setting up this project.
+
+## Common issues
+
+### Python isn't found
+You need to install Python, I recommend the latest version of Python 2.7:
+ - https://www.python.org/downloads/release/python-2718/
+   * Pick the **x86 MSI installer** *(even on a 64-bit PC)*.
+
+### Python throws an error about twisted
+You need to install a dependency called **twisted** as follows:
+1. Open a console **cmd.exe** or **powershell.exe**
+2. Type this command to **install twisted**:
+  * `C:\Python27\python.exe -m pip install twisted`
+  * **OR** `C:\Python27\Script\pip.exe install twisted`
+
+**NB:** If you are using multiple versions of Python, you might need to specify
+explicitly the complete path to the right **python.exe** program.
+
+In other words, rather than writing `python some_commands`, make sure
+to write:
+ - `C:\Python27\python.exe some_commands...`
+   * where you replace `C:\Python27\python.exe` with the location of your
+version of python.
+   * This version of python **must have twisted installed**.
+
+### How to start the servers?
+There are several ways to start the servers and some might not work
+depending on how your system is configured. The goal is to have the 
+servers windows up and running like this for AltWFC and MH3SP servers:
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/7890055/133504993-7b8a9956-da1c-4836-9782-c3b48063d92b.png" alt="AltWFC server"/>
+  <img src="https://user-images.githubusercontent.com/7890055/133505533-37eee43b-c485-49a1-b966-5bf783a2e2c8.png" alt="MH3SP server"/>
+</p>
+
+Here are 2 ways to start the servers:
+1. Double-click on the server **OR**
+2. Open a console in the server folder and run it with python.
+
+#### Double-click method
+  * Double-click on **master_server.py** in the `MH3SP` **AND**
+`dwc_network_server_emulator` folders.
+  * **NB:** It will only work if the default version of Python on your system
+has the dependencies installed properly!
+
+#### Console method
+Opening a console in the server folder can be done in 2 ways:
+1. Type `cmd` _(or `powershell`)_ in the address bar and press Enter.
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/7890055/133506624-83603843-27aa-45ca-a687-c520b788d66c.png" alt="cmd-explorer"/>
+</p>
+
+2. In the console, type `cd `  _(**don't forget the space** after "cd")_ then
+drag and drop the folder onto the console and press Enter. Then, execute the
+server using python. It should look like this for MH3SP servers:
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/7890055/133508809-26d1ae56-1d7c-4604-830f-506a1a9d2d89.png" alt="cmd-dnd-explorer"/>
+</p>
+
+**NB:** This process has to be done for each server _(i.e. MH3SP and AltWFC)_!
+
+### How to stop the servers?
+Just close all windows of the servers.
+
+### Why can't I connect to Wiimmfi anymore?
+To connect on Wiimmfi again, you need to remove the network redirection.
+It will differ depending on the method you chose to redirect the network
+traffic.
+
+#### Hosts file redirection method
+1. Remove each line containing `wiimmfi.de` in your `hosts` file
+   * Alternatively, you can just add `#` at the start of these lines to
+make them ignored by the system.
+
+`hosts` file location:
+ - **Windows:** `%SystemRoot%\system32\drivers\etc\hosts`
+ - **Mac OS:** `/private/etc/hosts`
+ - **Linux:** `/etc/hosts`
+
+#### DNS server redirection method
+1. Close your DNS server.
+2. Remove your DNS IP address from the Wii's network connection settings.
+
+## Loading progress
+When you try to connect online, the loading bar progress can provide valuable
+information:
+ - **Stopped before 20%:** Probably an Internet connection issue
+ - **Stopped at 20%:** A Nintendo NAS server issue
+ - **Stopped at 75% and above:** Most-likely a Capcom server issue
+
+## Error codes
+You might want to visit Wiimmfi site to have more details about the error
+codes you encounter:
+ * **Error codes page:** https://wiimmfi.de/error
+
+## Nintendo servers error codes
+### Error code 20100
+The game can't connect to Nintendo NAS server. Make sure that:
+ - AltWFC's servers are running properly
+ - the redirection is done correctly
+ - AltWFC's IP address is `0.0.0.0` in the `[NasServer]` section of
+the `altwfc_nas.cfg` config file
+ - On a real Wii, you've set in the network settings your server IP
+address as a primary DNS.
+ - On a real Wii, the entries you've added in your hosts file match
+the IP address your DNS server is using _(i.e. not 127.0.0.1)_
+
+### Error code 23400
+Your game isn't patched properly and connect to official Nintendo
+servers.
+ - Make sure you've Wiimmfi-patched the game properly.
+   * https://wiimmfi.de/patcher _(Wiimmfi ISO Patcher is preferred)_
+
+## Capcom servers error codes
+I documented some of the [MH3 specific error codes](https://github.com/sepalani/MHTrIDA/tree/master/server#error-codes)
+in the MHTrIDA repository.
+
+### Error code 11601
+The game's can't resolve the server domain name:
+ - mmh-t1-opn02.mmh-service.capcom.co.jp (Japanese version)
+ - mmh-t1-opn03.mmh-service.capcom.co.jp (American version)
+ - mmh-t1-opn04.mmh-service.capcom.co.jp (European version)
+
+Make sure these entries are in your hosts file and are resolved
+by your DNS server to a valid IP address _(i.e. 127.0.0.1 is not
+a valid address for the Wii!)_.
+
+### Error code 11602 and 11613
+Make sure that:
+ - MH3SP's servers are running properly
+ - the redirection is done correctly
+ - MH3SP's IP address in `config.ini` is valid _(i.e. 127.0.0.1 is not
+a valid address for the Wii!)_.
+ - On a real Wii, you've set in the network settings your server IP
+address as a primary DNS.
+
+#### EC 11602 description
+The game can't connect to the server IP address.
+
+#### EC 11613 description
+The server takes too long too respond.
+
+### Error code 11604~11607
+The in-game root CA certificate is invalid. Make sure you have patched
+the game with a valid root CA and that the server you're connecting to
+is using the server certificate associated with this root CA.
+
+**NB:** This shouldn't happen with MH3SP's default certificates.
+
+### Error code 11619 / The game is stuck
+The server didn't answer to the game. You probably are using a feature
+that isn't supported by the server yet.
