@@ -118,9 +118,9 @@ in the MHTrIDA repository.
 
 ### Error code 11601
 The game's can't resolve the server domain name:
- - mmh-t1-opn02.mmh-service.capcom.co.jp (Japanese version)
- - mmh-t1-opn03.mmh-service.capcom.co.jp (American version)
- - mmh-t1-opn04.mmh-service.capcom.co.jp (European version)
+ - mmh-t1-opn02.mmh-service.capcom.co.jp **(Japanese version)**
+ - mmh-t1-opn03.mmh-service.capcom.co.jp **(American version)**
+ - mmh-t1-opn04.mmh-service.capcom.co.jp **(European version)**
 
 Make sure these entries are in your hosts file and are resolved
 by your DNS server to a valid IP address _(i.e. 127.0.0.1 is not
@@ -139,7 +139,7 @@ address as a primary DNS.
 The game can't connect to the server IP address.
 
 #### EC 11613 description
-The server takes too long too respond.
+The server takes too long to respond.
 
 ### Error code 11604~11607
 The in-game root CA certificate is invalid. Make sure you have patched
