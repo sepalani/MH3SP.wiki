@@ -120,7 +120,17 @@ Example of `hosts` file:
 
 ### For a real Wii
 You need to hosts a DNS server and redirect the network traffic to your local machine.
+This project provides a dummy DNS server that might work on simple network configuration.
 
+You can run it via the following command:
+ - **On Windows:** `C:\Python27\python dns_server.py`
+ - **On Linux:** `python2.7 dns_server.py`
+
+Then, enter the IP address displayed as primary DNS in your Wii connection settings.
+
+The redirection is working if:
+1. The Wii connection test succeeded
+2. **AND** you see on the `dns_server.py` window the sites that the Wii connected to.
 
 ## Setup MH3SP
 You should be all set as it can run under Python2.7 (like AltWFC) and Python3.
