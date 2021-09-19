@@ -148,6 +148,18 @@ is using the server certificate associated with this root CA.
 
 **NB:** This shouldn't happen with MH3SP's default certificates.
 
+#### EC 11604 description
+SSL handshake failure: invalid CN (Common Name).
+
+#### EC 11605 description
+SSL handshake failure: invalid Root CA (Certificate Authority).
+
+#### EC 11606 description
+SSL handshake failure: invalid Certificate Chain.
+
+#### EC 11607 description
+SSL handshake failure: invalid Date.
+
 ### Error code 11619 / The game is stuck
 The server didn't answer to the game. You probably are using a feature
 that isn't supported by the server yet.
