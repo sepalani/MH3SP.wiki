@@ -1,4 +1,3 @@
-# Patching the game
 In order to play on private servers, you need to patch the game. There are two
 types of patching available:
  - Patching the disc on-the-fly
