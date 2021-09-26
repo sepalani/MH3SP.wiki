@@ -1,4 +1,4 @@
-Several steps have to be followed to setup this server project properly.
+Several steps must be followed to setup this server project properly.
 
 ## Prerequisites
 
@@ -12,7 +12,9 @@ On Windows run on a terminal (cmd.exe or powershell.exe):
  - `C:\Python27\python.exe -m pip install twisted`
  - **OR** `C:\Python27\Scripts\pip.exe install twisted`
 
-![image](https://user-images.githubusercontent.com/7890055/133155849-529a2996-edc4-4c13-82e2-676a622ab747.png)
+<p align="center">
+<img src="https://user-images.githubusercontent.com/7890055/133155849-529a2996-edc4-4c13-82e2-676a622ab747.png"/>
+</p>
 
 The command is similar on Linux systems:
  - `python2.7 -m pip install twisted`
@@ -25,54 +27,44 @@ The command is similar on Linux systems:
  - Click on Code > Download ZIP
 
 ### Configure the server
-Since we don't need all servers, we don't need to install Apache and can just use the alternative config file:
+Since we don't need all servers, we don't need to install Apache and can
+just use the alternative config file:
  - In AltWFC's `altwfc.cfg`, set `AlternativeConfig` to `ON`
+<p align="center">
+<img src="https://user-images.githubusercontent.com/7890055/134822455-89e09f10-6550-412e-8370-703fbd14d52a.png"/>
+</p>
 
 ### Start the server
 On Linux you can start the server with this command:
- - `python2.7 master_server.py`
+ - `sudo python2.7 master_server.py`
+   - **NB:** _`sudo` is needed to bind on port 80 unless you set on the
+executable the `cap_net_bind_service` Linux capability._
 
-On Windows, if you have only *one* version of python can double click on `master_server.py` to start it.
-Otherwise, you will have to run it from a terminal:
+On Windows, if you have only *one* version of python can double click on
+`master_server.py` to start it. Otherwise, you will have to run it from a
+terminal:
  - `SHIFT + Right-click > Open a terminal here`
+<p align="center">
+<img src="https://user-images.githubusercontent.com/7890055/133158101-62dade27-3dce-474a-a3fe-52a13726d221.png"/>
+</p>
 
-![image](https://user-images.githubusercontent.com/7890055/133158101-62dade27-3dce-474a-a3fe-52a13726d221.png)
+ - **OR** Type `cmd`in the address bar and press Enter:
+<p align="center">
+<img src="https://user-images.githubusercontent.com/7890055/134822569-a46c3408-7688-457d-b442-8250b0f1e9a0.png"/>
+</p>
 
  - Then, run `C:\Python27\python.exe master_server.py`
+<p align="center">
+<img src="https://user-images.githubusercontent.com/7890055/133158506-25d386fb-4b3b-49fc-85fb-c0d617c2e256.png"/>
+</p>
 
-![image](https://user-images.githubusercontent.com/7890055/133158506-25d386fb-4b3b-49fc-85fb-c0d617c2e256.png)
-
-If there aren't any SSL/socket error, the server is running correctly like the screenshot above.
-
-
-## Nintendo server patching (SSL stripping)
-The game has to be patched to use Nintendo server alternatives.
-
-### Wiimmfi Patcher
-These methods can be used even if you plan to use AltWFC servers:
- - https://wiimmfi.de/patcher
-
-I'd recommend to use `Wiimmfi ISO Patcher`.
-
-## Capcom server patching (SSL pinning bypass)
-### MHTriCertPatcher.py
-To bypass the SSL pinning mechanism, you will have to:
-1. Use a tool like `WiiScrubber`/`WIT` to extract the game's `main.dol` file.
-2. Use OpenSSL to create your Root CA and server certificates _(the default certificates can be used)_.
-3. Use [cert/MHTriCertPatcher.py](https://github.com/sepalani/MH3SP/tree/master/cert) to patch the game with your Root CA certificate.
-4. Re-inject the patched `main.dol` into the game.
-
-### Alternative with Dolphin (not recommended)
-_(This won't work for the Japanese version as it needs another patch provided by `MHTriCertPatcher.py --patch-ec` to circumvent the Wii Shop shutdown)_  
-This method isn't recommended as it disables security features, **use it at your own risk!**
- - In `Dolphin Settings > Interface`, enable `Show Debugging UI`
- - In `Dolphin menu > View`, enable `Network`
- - In the `Network tab` under the `Security options` group, disable `Verify certificates`
+If there aren't any SSL/socket error, the server is running correctly like the
+screenshot above.
 
 ## Redirect the network traffic
-
 ### For Dolphin emulator
-If you plan to play on Dolphin, you can use your `hosts` file to redirect the network traffic.
+If you plan to play on Dolphin, you can use your `hosts` file to redirect the
+network traffic.
 
 `hosts` file location:
  - **Windows:** `%SystemRoot%\system32\drivers\etc\hosts`
@@ -119,18 +111,30 @@ Example of `hosts` file:
 ```
 
 ### For a real Wii
-You need to hosts a DNS server and redirect the network traffic to your local machine.
-This project provides a dummy DNS server that might work on simple network configuration.
+You need to hosts a DNS server and redirect the network traffic to your
+local machine. This project provides a dummy DNS server that might work on
+simple network configuration.
 
 You can run it via the following command:
  - **On Windows:** `C:\Python27\python dns_server.py`
- - **On Linux:** `python2.7 dns_server.py`
+ - **On Linux:** `sudo python2.7 dns_server.py`
+   - **NB:** _`sudo` is needed to bind on port 53 unless you set on the
+executable the `cap_net_bind_service` Linux capability._
 
-Then, enter the IP address displayed as primary DNS in your Wii connection settings.
+Then, enter the IP address displayed on the `dns_server.py` window as
+primary DNS in a working Internet connection from your Wii connection
+settings.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/7890055/134822880-0c636ecf-699c-4068-88fb-46ea921ed796.png"/>
+</p>
 
 The redirection is working if:
 1. The Wii connection test succeeded
-2. **AND** you see on the `dns_server.py` window the sites that the Wii connected to.
+2. **AND** you see on the `dns_server.py` window the sites that the Wii
+connected to.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/7890055/134821770-2dcfe3e3-a706-4b3d-81b6-6aca0531d5a9.png"/>
+</p>
 
 ## Setup MH3SP
 You should be all set as it can run under Python2.7 (like AltWFC) and Python3.
@@ -144,8 +148,23 @@ If you want to enable the sandstorm or the Japanese version support:
  - Follow this guide: https://github.com/sepalani/MH3SP/wiki/Configuration
 
 ### Start the server
-You should be able to start the server by double-clicking on the `master_server.py` file.
+You should be able to start the server by double-clicking on the
+`master_server.py` file.
 
 If not, as usual run:
  - **On Windows:** `C:\Python27\python.exe master_server.py`
  - **On Linux:** `python2.7 master_server.py`
+
+It should spawn 4 new log windows and the main window should look like this:
+<p align="center">
+<img src="https://user-images.githubusercontent.com/7890055/134821800-bb4e88c9-6d3e-4906-a8f9-483e39543f58.png"/>
+</p>
+
+## Patching the game
+To connect properly to the AltWFC and MH3SP servers, the network traffic must
+be redirected and the game must be patched:
+ - https://github.com/sepalani/MH3SP/wiki/Patching-the-game
+
+## Troubleshooting
+Some common issues and their solutions:
+ - https://github.com/sepalani/MH3SP/wiki/Troubleshooting
