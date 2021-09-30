@@ -1,7 +1,10 @@
-Depending on what you want to change you will have to modify the python source code _(that will change in the future)_  or the `config.ini` file.
+Depending on what you want to change you will have to modify the python source
+code _(that will change in the future)_  or the `config.ini` file.
 
 ## config.ini
-Most fields should be pretty self explanatory. Each section is each server configuration and the `SSL` section is the default configuration for SSL . Comments can be used using the `#` character.
+Most fields should be pretty self explanatory. Each section is each server
+configuration and the `SSL` section is the default configuration for SSL.
+Comments can be used using the `#` character.
 
 ### SSL section
 ```INI
@@ -9,9 +12,13 @@ Most fields should be pretty self explanatory. Each section is each server confi
 DefaultCert = ../server.crt
 DefaultKey = ../server.key
 ```
+**NB:** The Wii doesn't support recent certificates using SHA256 signatures. You
+will need an [old version of OpenSSL](https://serverfault.com/questions/744076)
+supporting SHA1 signatures.
 
 ### Server section
-**NB:** The OPN server port shouldn't be changed unless you know what you're doing!
+**NB:** The OPN server port shouldn't be changed unless you know what you're
+doing!
 ```INI
 [OPN]
 IP = 192.168.23.1
