@@ -32,7 +32,7 @@ I'd recommend to use `Wiimmfi ISO Patcher`.
 ### Capcom server patching (SSL pinning bypass)
 #### MHTriCertPatcher.py
 To bypass the SSL pinning mechanism, you will have to:
-1. Use a tool like `WiiScrubber`/`WIT` to extract the game's `main.dol` file.
+1. Use a tool like `WiiScrubber`/`WIT` to extract the game's `main.dol` file _(from the **DATA** partition)_.
 2. Use OpenSSL to create your Root CA and server certificates _(the default certificates can be used)_.
 3. Use [cert/MHTriCertPatcher.py](https://github.com/sepalani/MH3SP/tree/master/cert) to patch the game with your Root CA certificate.
 4. Re-inject the patched `main.dol` into the game.
