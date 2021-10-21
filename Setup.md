@@ -1,5 +1,11 @@
 Several steps must be followed to setup this server project properly.
 
+**NB:** _This guide also works with InusualZ's [MHTriServer](https://github.com/InusualZ/MHTriServer),
+you just need to follow MHTriServer requirements instead of the `Setup MH3SP` section._
+
+_The `Patching the game` and `Troubleshooting` sections of this guide still apply._
+
+
 ## Prerequisites
 
 ### Python 2.7
