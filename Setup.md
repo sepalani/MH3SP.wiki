@@ -122,7 +122,7 @@ local machine. This project provides a dummy DNS server that might work on
 simple network configuration.
 
 You can run it via the following command:
- - **On Windows:** `C:\Python27\python dns_server.py`
+ - **On Windows:** `C:\Python27\python.exe dns_server.py`
  - **On Linux:** `sudo python2.7 dns_server.py`
    - **NB:** _`sudo` is needed to bind on port 53 unless you set on the
 executable the `cap_net_bind_service` Linux capability._
