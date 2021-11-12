@@ -47,3 +47,6 @@ To emulate the Japanese server set `IS_JAP` in `mh/constants.py` to `True`.
 
 ### Changing items and texts
 These can be changed in `mh/constants.py` as well.
+
+Example:
+ - Trading lady's items are located in the `make_binary_trading_post` function.
