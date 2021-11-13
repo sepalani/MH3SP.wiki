@@ -79,6 +79,35 @@ network traffic.
 
 Example of `hosts` file:
 ```
+# Nintendo WFC
+127.0.0.1 gpcm.gs.nintendowifi.net
+127.0.0.1 gpsp.gs.nintendowifi.net
+127.0.0.1 naswii.nintendowifi.net
+127.0.0.1 nas.nintendowifi.net
+127.0.0.1 gamestats.gs.nintendowifi.net
+127.0.0.1 gamestats2.gs.nintendowifi.net
+127.0.0.1 wiinat.available.gs.nintendowifi.net
+127.0.0.1 wiinat.natneg1.gs.nintendowifi.net
+127.0.0.1 wiinat.natneg2.gs.nintendowifi.net
+127.0.0.1 wiinat.natneg3.gs.nintendowifi.net
+# Monster Hunter 3 (JAP)
+127.0.0.1 monhunter3wii.gamestats.gs.nintendowifi.net
+127.0.0.1 monhunter3wii.gamestats2.gs.nintendowifi.net
+127.0.0.1 monhunter3wii.available.gs.nintendowifi.net
+127.0.0.1 monhunter3wii.natneg1.gs.nintendowifi.net
+127.0.0.1 monhunter3wii.natneg2.gs.nintendowifi.net
+127.0.0.1 monhunter3wii.natneg3.gs.nintendowifi.net
+127.0.0.1 monhunter3wii.master.gs.nintendowifi.net
+127.0.0.1 monhunter3wii.ms16.gs.nintendowifi.net
+# Monster Hunter 3 (EU/US)
+127.0.0.1 mh3uswii.available.gs.nintendowifi.net
+127.0.0.1 mh3uswii.natneg1.gs.nintendowifi.net
+127.0.0.1 mh3uswii.natneg2.gs.nintendowifi.net
+127.0.0.1 mh3uswii.natneg3.gs.nintendowifi.net
+127.0.0.1 mh3uswii.master.gs.nintendowifi.net
+127.0.0.1 mh3uswii.gamestats.gs.nintendowifi.net
+127.0.0.1 mh3uswii.gamestats2.gs.nintendowifi.net
+127.0.0.1 mh3uswii.ms1.gs.nintendowifi.net
 # Wiimmfi
 127.0.0.1 gpcm.gs.wiimmfi.de
 127.0.0.1 gpsp.gs.wiimmfi.de
