@@ -7,8 +7,10 @@ types of patching available:
 ### Riivolution patcher
 This method is the simplest one when playing on real hardware with a Wii
 capable of reading game discs. Make sure the Wii's network settings is using
-your private server's DNS IP address and launch Riivolution as explained:
+your private server's DNS IP address and launch Riivolution as explained.
  - https://github.com/sepalani/MH3SP-patcher
+
+This method is also available on [recent versions of Dolphin](https://dolphin-emu.org/blog/2021/11/13/dolphin-progress-report-september-and-october-2021/).
 
 ## ISO patching
 This is a very primitive way of patching the game and should
