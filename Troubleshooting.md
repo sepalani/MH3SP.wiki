@@ -144,7 +144,9 @@ The server takes too long to respond.
 ### Error code 11604~11607
 The in-game root CA certificate is invalid. Make sure you have patched
 the game with a valid root CA and that the server you're connecting to
-is using the server certificate associated with this root CA.
+is using the server certificate associated with this root CA. These
+errors can also happen if the Wii is reporting an incorrect date or
+is using a corrupted (c)IOS.
 
 **NB:** This shouldn't happen with MH3SP's default certificates.
 
@@ -158,7 +160,34 @@ SSL handshake failure: invalid Root CA (Certificate Authority).
 SSL handshake failure: invalid Certificate Chain.
 
 #### EC 11607 description
-SSL handshake failure: invalid Date.
+SSL handshake failure: invalid Date. This error 11607 should **NEVER**
+happen in normal circumstances using a valid certifcate. Make sure
+the Wii's date is correct. If it's, then, you most likely (had) used
+a hacking method that corrupted the (c)IOS used to launch the game.
+**Before trying anything, these attempts to fix the error 11607 are
+a risky process, so do it at your own risk!**
+<details>
+  <summary>Attempts to fix EC 11607</summary>
+
+ - Backup everything
+   * Install BootMii on boot2, if possible
+   * Create a backup of the NAND using BootMii
+ - Run [SysCheck](https://wiibrew.org/wiki/SysCheck_HacksDen_Edition)
+   * Check the report file generated on the SD card
+   * Make sure the report file is reporting the right date
+   * Make sure the Wii is using IOS versions matching your System Menu version
+     - [IOS versions](https://wiibrew.org/wiki/IOS_history)
+     - [System Menu versions](https://wiibrew.org/wiki/System_Menu)
+ - Fix the corrupted IOS (the simple way)
+   * Perform a factory reset
+   * Hack your Wii again using a safe method not installing junks
+   * Restore your the save from your NAND backup
+ - Fix the corrupted IOS (the hard way, untested)
+   * Install official IOS versions for: **(can brick your Wii if you mess up)**
+     - the current System Menu version
+     - the IOS base for cIOS like (IOS: 36, 37, 38, 56, 57, 58, 60)
+   * Reinstall your cIOS using sane IOS bases
+</details>
 
 ### Error code 11619 / The game is stuck
 The server didn't answer to the game. You probably are using a feature
