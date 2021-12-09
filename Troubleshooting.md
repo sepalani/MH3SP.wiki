@@ -181,7 +181,7 @@ a risky process, so do it at your own risk!**
  - Fix the corrupted IOS (the simple way)
    * Perform a factory reset
    * Hack your Wii again using a safe method not installing junks
-   * Restore your the save from your NAND backup
+   * Restore the save from your NAND backup
  - Fix the corrupted IOS (the hard way, untested)
    * Install official IOS versions for: **(can brick your Wii if you mess up)**
      - the current System Menu version
