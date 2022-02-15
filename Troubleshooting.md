@@ -112,6 +112,12 @@ servers.
  - Make sure you've Wiimmfi-patched the game properly.
    * https://wiimmfi.de/patcher _(Wiimmfi ISO Patcher is preferred)_
 
+### Error code 204992
+This is a Wii Shop error code, the NAND wasn't used to connect to
+the Japanese MH3 online server. The following workaround can be 
+tried:
+ - https://github.com/sepalani/MH3SP-patcher/issues/1#issuecomment-1040408014
+
 ## Capcom servers error codes
 I documented some of the [MH3 specific error codes](https://github.com/sepalani/MHTrIDA/tree/master/server#error-codes)
 in the MHTrIDA repository.
