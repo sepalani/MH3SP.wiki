@@ -112,6 +112,12 @@ servers.
  - Make sure you've Wiimmfi-patched the game properly.
    * https://wiimmfi.de/patcher _(Wiimmfi ISO Patcher is preferred)_
 
+### Error code 204080
+This is a Wii Shop error code, the NAND wasn't used to connect to
+the Japanese MH3 online server. You need to copy the `User/Wii`
+folder content to Dolphin's `Wii` folder:
+ - https://github.com/sepalani/MH3SP-patcher
+
 ### Error code 204992
 This is a Wii Shop error code, the NAND wasn't used to connect to
 the Japanese MH3 online server. The following workaround can be 
