@@ -150,6 +150,13 @@ address as a primary DNS.
 #### EC 11602 description
 The game can't connect to the server IP address.
 
+### Error code 11603
+The game can't establish the SSL connection to the Capcom server.
+The Wii is using deprecated SSL security standards and can conflict
+with OpenSSL and OS security policies. Setting `LegacySSL = ON` in
+the `config.ini` file might fix the issue. Please make sure you are
+using the latest version of the server from GitHub as well.
+
 #### EC 11613 description
 The server takes too long to respond.
 
