@@ -26,7 +26,7 @@ version of python.
    * This version of python **must have twisted installed**.
 
 ### Python throws an error about `SSLError: (...) too small`
-Some system might enforce security policies to prevent the use of weak
+Some systems might enforce security policies to prevent the use of weak
 SSL security such as small keys, insecure algorithms, etc. For instance:
 <p align="center">
   <img src="https://user-images.githubusercontent.com/7890055/189534490-a0ae0265-a968-47a1-8b65-caf2c150b2c8.png" alt="weak key"/>
