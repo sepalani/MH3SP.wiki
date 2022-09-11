@@ -25,6 +25,17 @@ to write:
 version of python.
    * This version of python **must have twisted installed**.
 
+### Python throws an error about `SSLError: (...) too small`
+Some system might enforce security policies to prevent the use of weak
+SSL security such as small keys, insecure algorithms, etc. For instance:
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/7890055/189534490-a0ae0265-a968-47a1-8b65-caf2c150b2c8.png" alt="weak key"/>
+</p>
+
+Setting `LegacySSL = ON` in the `config.ini` file might fix the issue.
+Please make sure you are using the latest version of the server from
+GitHub as well.
+
 ### How to start the servers?
 There are several ways to start the servers and some might not work
 depending on how your system is configured. The goal is to have the 
@@ -150,15 +161,15 @@ address as a primary DNS.
 #### EC 11602 description
 The game can't connect to the server IP address.
 
+#### EC 11613 description
+The server takes too long to respond.
+
 ### Error code 11603
 The game can't establish the SSL connection to the Capcom server.
 The Wii is using deprecated SSL security standards and can conflict
 with OpenSSL and OS security policies. Setting `LegacySSL = ON` in
 the `config.ini` file might fix the issue. Please make sure you are
 using the latest version of the server from GitHub as well.
-
-#### EC 11613 description
-The server takes too long to respond.
 
 ### Error code 11604~11607
 The in-game root CA certificate is invalid. Make sure you have patched
