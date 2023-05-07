@@ -9,9 +9,13 @@ Comments can be used using the `#` character.
 ### SSL section
 ```INI
 [SSL]
-DefaultCert = ../server.crt
-DefaultKey = ../server.key
+DefaultCert = cert/server.crt
+DefaultKey = cert/server.key
+LegacySSL = OFF
 ```
+You might need to switch `LegacySSL` to `ON` if you're having `SSLError` and
+key size issues which might occur on recent systems.
+
 **NB:** The Wii doesn't support recent certificates using SHA256 signatures. You
 will need an [old version of OpenSSL](https://serverfault.com/questions/744076)
 supporting SHA1 signatures.
@@ -21,7 +25,7 @@ supporting SHA1 signatures.
 doing!
 ```INI
 [OPN]
-IP = 192.168.23.1
+IP = 0.0.0.0
 Port = 8200
 Name = OpnServer
 UseSSL = ON
