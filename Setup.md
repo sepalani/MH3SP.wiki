@@ -1,3 +1,8 @@
+> [!CAUTION]
+> **If you want to join the open beta which supports multiplayer, please check [#open-beta-instructions](https://discord.gg/4sBmXC55V6) on Discord.**  
+>  
+> **This guide is only for people wanting to host a server on a local infrastructure (multiplayer unsupported).**
+
 Several steps must be followed to setup this server project properly.
 
 **NB:** _This guide also works with InusualZ's [MHTriServer](https://github.com/InusualZ/MHTriServer),
