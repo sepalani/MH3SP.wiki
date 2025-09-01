@@ -1,3 +1,8 @@
+> [!CAUTION]
+> **If you want to join the open beta which supports multiplayer, please check [#open-beta-instructions](https://discord.gg/4sBmXC55V6) on Discord.**  
+>  
+> **This guide is only for people wanting to host a server on a local infrastructure (multiplayer unsupported).**
+
 In order to play on private servers, you need to patch the game. There are two
 types of patching available:
  - Patching the disc on-the-fly
